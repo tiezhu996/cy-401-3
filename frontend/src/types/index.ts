@@ -49,11 +49,36 @@ export interface Bid {
   createdAt?: string;
 }
 
+export enum StageAcceptanceStatus {
+  Pending = 'pending',
+  Submitted = 'submitted',
+  Accepted = 'accepted',
+  Rejected = 'rejected'
+}
+
+export interface DeliverableFile {
+  fileId: string;
+  fileName: string;
+  uploadedAt: string;
+  uploaderId: string;
+}
+
+export interface AcceptanceRecord {
+  status: StageAcceptanceStatus;
+  reviewedAt?: string;
+  reviewerId?: string;
+  comment?: string;
+}
+
 export interface ContractStage {
   title: string;
   amount: number;
   dueDate: string;
   completed: boolean;
+  deliverables: DeliverableFile[];
+  acceptance: AcceptanceRecord;
+  submittedAt?: string;
+  completedAt?: string;
 }
 
 export interface Contract {

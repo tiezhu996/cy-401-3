@@ -1,6 +1,6 @@
 import { defineStore } from 'pinia';
 import { ref } from 'vue';
-import { contractApi, type ContractPayload } from '@/api/contract';
+import { contractApi, type ContractPayload, type ReviewStagePayload } from '@/api/contract';
 import type { Contract } from '@/types';
 
 export const useContractStore = defineStore('contract', () => {
@@ -35,6 +35,18 @@ export const useContractStore = defineStore('contract', () => {
     currentContract.value = await contractApi.complete(id);
   }
 
+  async function uploadDeliverable(contractId: string, stageIndex: number, file: File) {
+    currentContract.value = await contractApi.uploadDeliverable(contractId, stageIndex, file);
+  }
+
+  async function submitStage(contractId: string, stageIndex: number) {
+    currentContract.value = await contractApi.submitStage(contractId, stageIndex);
+  }
+
+  async function reviewStage(contractId: string, stageIndex: number, payload: ReviewStagePayload) {
+    currentContract.value = await contractApi.reviewStage(contractId, stageIndex, payload);
+  }
+
   return {
     contracts,
     myContracts,
@@ -44,6 +56,9 @@ export const useContractStore = defineStore('contract', () => {
     fetchDetail,
     createContract,
     signContract,
-    completeContract
+    completeContract,
+    uploadDeliverable,
+    submitStage,
+    reviewStage
   };
 });

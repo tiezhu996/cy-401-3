@@ -44,7 +44,7 @@ const tagType = computed(() => {
   ) {
     return 'danger';
   }
-  if ([RequirementStatus.InProgress, ContractStatus.Active].includes(normalizedStatus.value as never)) {
+  if ([RequirementStatus.InProgress, ContractStatus.Active, ContractStatus.PendingReview].includes(normalizedStatus.value as never)) {
     return 'warning';
   }
   return 'info';
